@@ -1,37 +1,56 @@
+//bscs26040 - ali raza.
 #include "picture.h"
 #include "helper.h"
 #include <iostream>
 using namespace std;
 
-Picture img; // Draw everything into this Picture and display() will show it in a window.
+Picture img;
 
-int main() {
-    img.W = 300;
-    img.H = 600;
+const int ROWS = 20;
+const int COLS = 10;
+const int CELL = 40;            // each square is 30x30 pixels
 
-    cout << "Q: quit\n";
+int board[ROWS][COLS] = {};     // 0 = empty, 1..7 = a landed block's colour
 
-    while (display(img, 60)) {
-        if (is_key_pressed('Q')) {
-            close_display();   // display() returns false next time, so the loop ends
-        }
-        // Your game goes here.
-    }
-
-    return 0;
+// colours a rectangle, skips pixels outside the picture
+void fillRect(Picture& p, int x, int y, int w, int h, int r, int g, int b) {
+	int row = y;
+	while (row < y + h) {
+		int col = x;
+		while (col < x + w) {
+			if (row >= 0 && row < p.H && col >= 0 && col < p.W) {
+				p.pic[row][col][0] = r;
+				p.pic[row][col][1] = g;
+				p.pic[row][col][2] = b;
+			}
+			col++;
+		}
+		row++;
+	}
 }
 
+void drawBoard(Picture& p) {
+	fillRect(p, 0, 0, p.W, p.H, 20, 20, 30);      // dark background
+	int r = 0;
+	while (r < ROWS) {
+		int c = 0;
+		while (c < COLS) {
+			fillRect(p, c * CELL + 1, r * CELL + 1, CELL - 2, CELL - 2, 40, 40, 55);
+			c++;
+		}
+		r++;
+	}
+}
 
-/*
-Build and run on Windows (in the w64devkit terminal that comes with the raylib installer):
-g++ tetris.cpp helper.cpp -o tetris_app.exe -IC:/raylib/raylib/src -LC:/raylib/raylib/src -lraylib -lopengl32 -lgdi32 -lwinmm
-./tetris_app.exe
+int main() {
+	img.W = COLS * CELL;   // 300
+	img.H = ROWS * CELL;   // 600
 
-Build and run on macOS:
-g++ -std=c++17 tetris.cpp helper.cpp -o tetris_app -I$(brew --prefix)/include -L$(brew --prefix)/lib -lraylib
-./tetris_app
-
-Build and run on Linux:
-g++ -std=c++17 -O2 tetris.cpp helper.cpp -o tetris_app -lraylib -lGL -lm -lpthread -ldl -lrt -lX11
-./tetris_app
-*/
+	while (display(img, 60)) {
+		if (is_key_pressed('Q')) {
+			close_display();
+		}
+		drawBoard(img);
+	}
+	return 0;
+}
