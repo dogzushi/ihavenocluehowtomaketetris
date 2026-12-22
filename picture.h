@@ -7,13 +7,5 @@ struct Picture {
     int H;                              // height of the picture in use
 };
 
-/*
 
-display() in helper.h shows a Picture in the window. Everything you want on the
-screen (the board, the falling pieces, the score, ...) must be drawn into a
-Picture by your own code.
-
-You may change and extend this file. You design the rest of the game yourself.
-
-*/
 #endif // PICTURE_H

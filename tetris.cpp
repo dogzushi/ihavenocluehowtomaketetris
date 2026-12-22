@@ -2,36 +2,31 @@
 #include "helper.h"
 #include <iostream>
 using namespace std;
+//bscs26040 - ali raza;
 
-Picture img; // Draw everything into this Picture and display() will show it in a window.
+Picture img; 
+
+void onlyBrush(Picture& img, int px, int py, int r, int g, int b) {
+    if (px >= 0 && px < img.W && py >= 0 && py < img.H) {
+        img.pic[py][px][0] = r;
+        img.pic[py][px][1] = g;
+        img.pic[py][px][2] = b;
+    }
+}
 
 int main() {
-    img.W = 300;
-    img.H = 600;
+    img.W = 1000;
+    img.H = 1000;
 
     cout << "Q: quit\n";
 
     while (display(img, 60)) {
         if (is_key_pressed('Q')) {
-            close_display();   // display() returns false next time, so the loop ends
+            close_display();   
         }
-        // Your game goes here.
+       
     }
 
     return 0;
 }
 
-
-/*
-Build and run on Windows (in the w64devkit terminal that comes with the raylib installer):
-g++ tetris.cpp helper.cpp -o tetris_app.exe -IC:/raylib/raylib/src -LC:/raylib/raylib/src -lraylib -lopengl32 -lgdi32 -lwinmm
-./tetris_app.exe
-
-Build and run on macOS:
-g++ -std=c++17 tetris.cpp helper.cpp -o tetris_app -I$(brew --prefix)/include -L$(brew --prefix)/lib -lraylib
-./tetris_app
-
-Build and run on Linux:
-g++ -std=c++17 -O2 tetris.cpp helper.cpp -o tetris_app -lraylib -lGL -lm -lpthread -ldl -lrt -lX11
-./tetris_app
-*/
