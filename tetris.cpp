@@ -71,9 +71,7 @@ int pieces[7][4] = {
     { 2, 14,  0,  0 }
 };
 
-int whatsFalling = 1;
-int whichRow = 2;
-int whichCol = 1;
+
 
 void eachPeace(Picture& img, int type, int row, int col) {
     int r = 0;
@@ -89,6 +87,33 @@ void eachPeace(Picture& img, int type, int row, int col) {
         }
         r++;
     }
+}
+int whatsFalling = 3;
+int whichRow = 2;
+int whichCol = 1;
+bool canGo(int type, int row, int col) {
+    int r = 0;
+    while (r < 4) {
+        int piece = pieces[type][r];
+        int c = 3;
+        while (c >= 0) {
+            if (piece % 2 == 1) {
+                int bordR = row + r;
+                int bordC = col + c;
+                if (bordC < 0 || bordC >= cols || bordR >= rows) {
+                    return false;
+                }
+                if (bordR >= 0 && board[bordR * cols + bordC] != 0) {
+                    return false;
+                }
+            }
+                piece = piece / 2;
+                c--;
+            }
+          
+        r++;
+    }
+    return true;
 }
 
 int main() {
@@ -115,13 +140,14 @@ int main() {
         };
 
         if (get_time() - falling >= 0.6) {
+            if (canGo(whatsFalling, whichRow + 1, whichCol)) {
             whichRow++;
+            }
             falling = get_time();
         }
         boardRef(img);
 
         eachPeace(img, whatsFalling, whichRow, whichCol); 
-
     }
 
     return 0;
