@@ -61,10 +61,30 @@ void boardRef(Picture& img){
     }
 }
 
+int pieces[7][4] = {
+    { 0, 15,  0,  0 },
+    { 6,  6,  0,  0 },
+    { 4, 14,  0,  0 },
+    { 6, 12,  0,  0 },
+    { 12,  6,  0,  0 },
+    { 8, 14,  0,  0 },
+    { 2, 14,  0,  0 }
+};
+
 int main() {
     img.W = 300;
     img.H = 600;
-
+    int y = 0;
+    while (y < img.H) {
+        int x = 0;
+        while (x < img.W) {
+            img.pic[y][x][0] = 30;
+            img.pic[y][x][1] = 25;
+            img.pic[y][x][2] = 22;
+            x++;
+        }
+        y++;
+    }
     cout << "Q: quit\n";
 
     while (display(img, 60)) {
