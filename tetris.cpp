@@ -18,24 +18,46 @@ void onlyBrush(Picture& img, int px, int py, int r, int g, int b) {
     }
 }
 
-
-
 void singleSq(Picture& img, int row, int col, int r, int g, int b) {
     if (row < 0 || row >= rows || col < 0 || col >= cols) {
         return;
     }
     int Sx = col * square;
     int Sy = row * square;
-    int y = 0;
-    while (y < square ) {
-        int x = 0 ;
-        while (x < square ) {
+    int y = 1;
+    while (y <  square) {
+        int x = 1;
+        while (x < square) {
             img.pic[Sy + y][Sx + x][0] = r;
             img.pic[Sy + y][Sx + x][1] = g;
             img.pic[Sy + y][Sx + x][2] = b;
             x++;
         }
         y++;
+    }
+}
+int board[rows * cols] = {};
+int colors[8][3] = {
+    { 45,  38,  35 },
+    { 120, 170, 160 },
+    { 220, 190, 110 },
+    { 170, 110, 140 },
+    { 130, 160,  90 },
+    { 200, 100,  80 },
+    { 90, 110, 150 },
+    { 210, 140,  80 }
+};
+
+void boardRef(Picture& img){
+    int row = 0;
+    while (row < rows) {
+        int col = 0;
+        while (col < cols) {
+            int note = board[row * cols + col];
+            singleSq(img, row, col, colors[note][0], colors[note][1], colors[note][2]);
+            col++;
+        }
+        row++;
     }
 }
 
@@ -48,13 +70,13 @@ int main() {
     while (display(img, 60)) {
         if (is_key_pressed('Q')) {
             close_display();
-        }
+        };
 
-        singleSq(img, 0,0, 255, 0, 0);
-        singleSq(img, 0,1 , 255, 255, 255);
+        boardRef(img);
 
     }
 
     return 0;
+
 }
 
