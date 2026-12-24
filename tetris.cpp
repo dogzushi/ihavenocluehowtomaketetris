@@ -71,6 +71,10 @@ int pieces[7][4] = {
     { 2, 14,  0,  0 }
 };
 
+int whatsFalling = 1;
+int whichRow = 2;
+int whichCol = 1;
+
 void eachPeace(Picture& img, int type, int row, int col) {
     int r = 0;
     while (r < 4) {
@@ -101,6 +105,8 @@ int main() {
         }
         y++;
     }
+
+    float falling = 0;
     cout << "Q: quit\n";
     
     while (display(img, 60)) {
@@ -108,9 +114,13 @@ int main() {
             close_display();
         };
 
+        if (get_time() - falling >= 0.6) {
+            whichRow++;
+            falling = get_time();
+        }
         boardRef(img);
 
-        eachPeace(img, 2, 0, 3); 
+        eachPeace(img, whatsFalling, whichRow, whichCol); 
 
     }
 
