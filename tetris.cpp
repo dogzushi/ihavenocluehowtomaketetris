@@ -71,6 +71,22 @@ int pieces[7][4] = {
     { 2, 14,  0,  0 }
 };
 
+void eachPeace(Picture& img, int type, int row, int col) {
+    int r = 0;
+    while (r < 4) {
+        int piece = pieces[type][r];
+        int  c = 3;
+        while (c >= 0) {
+            if (piece % 2 == 1) {
+                singleSq(img, row + r, col + c, colors[type + 1][0], colors[type + 1][1], colors[type + 1][2]);
+            }
+            piece = piece / 2;
+            c--;
+        }
+        r++;
+    }
+}
+
 int main() {
     img.W = 300;
     img.H = 600;
@@ -86,13 +102,15 @@ int main() {
         y++;
     }
     cout << "Q: quit\n";
-
+    
     while (display(img, 60)) {
         if (is_key_pressed('Q')) {
             close_display();
         };
 
         boardRef(img);
+
+        eachPeace(img, 2, 0, 3); 
 
     }
 
