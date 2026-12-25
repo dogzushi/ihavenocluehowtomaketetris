@@ -1,6 +1,7 @@
 #include "picture.h"
 #include "helper.h"
 #include <iostream>
+#include <cstdlib>
 using namespace std;
 //bscs26040 - ali raza;
 
@@ -90,7 +91,7 @@ void eachPeace(Picture& img, int type, int row, int col) {
 }
 int whatsFalling = 3;
 int whichRow = 2;
-int whichCol = 1;
+int whichCol = rand() %7;
 bool canGo(int type, int row, int col) {
     int r = 0;
     while (r < 4) {
@@ -116,6 +117,33 @@ bool canGo(int type, int row, int col) {
     return true;
 }
 
+void placed(int type, int row, int col) {
+    int r = 0;
+    while (r < 4) {
+        int piece = pieces[type][r];
+        int c = 3;
+        while (c >= 0) {
+            if (piece % 2 == 1) {
+                int bordR = row + r;
+                int bordC = col + c;
+                if (bordR >= 0 && bordR < rows && bordC >= 0 && bordC < cols) {
+                    board[bordR * cols + bordC] = type + 1;
+                }
+            }
+            piece = piece / 2;
+            c--;
+        }
+        r++;
+    }
+}
+
+void randomPeaces() {
+    srand((get_time() * 1000) + rand());
+    whatsFalling = rand() % 7;
+    whichRow = 0;
+    whichCol = 5;
+}
+
 int main() {
     img.W = 300;
     img.H = 600;
@@ -139,9 +167,13 @@ int main() {
             close_display();
         };
 
-        if (get_time() - falling >= 0.6) {
+        if (get_time() - falling >= 0.5) {
             if (canGo(whatsFalling, whichRow + 1, whichCol)) {
-            whichRow++;
+                whichRow++;
+            }
+            else {
+                placed(whatsFalling, whichRow, whichCol);
+                randomPeaces();
             }
             falling = get_time();
         }
