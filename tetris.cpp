@@ -166,7 +166,12 @@ int main() {
         if (is_key_pressed('Q')) {
             close_display();
         };
-
+        if (is_key_pressed(263) && canGo(whatsFalling, whichRow, whichCol - 1)) {
+            whichCol--;
+        }
+        if (is_key_pressed(262) && canGo(whatsFalling, whichRow, whichCol + 1)) {
+            whichCol++;
+        }
         if (get_time() - falling >= 0.5) {
             if (canGo(whatsFalling, whichRow + 1, whichCol)) {
                 whichRow++;

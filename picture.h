@@ -6,6 +6,4 @@ struct Picture {
     int W;                              // width of the picture in use
     int H;                              // height of the picture in use
 };
-
-
 #endif // PICTURE_H
