@@ -89,9 +89,9 @@ void eachPeace(Picture& img, int type, int row, int col) {
         r++;
     }
 }
-int whatsFalling = 3;
+int whatsFalling = 0;
 int whichRow = 2;
-int whichCol = rand() %7;
+int whichCol = 2;
 bool canGo(int type, int row, int col) {
     int r = 0;
     while (r < 4) {
@@ -144,6 +144,38 @@ void randomPeaces() {
     whichCol = 5;
 }
 
+int clearRows() {
+    int cleared = 0;
+    int row = rows - 1;
+    while (row >= 0) {
+        int filled = 0;
+        int col = 0;
+        while (col < cols) {
+            if (board[row * cols + col] != 0) {
+                filled++;
+            }
+            col++;
+        }
+        if (filled == cols) {
+            int i = row * cols + cols - 1;
+            while (i >= cols) {
+                board[i] = board[i - cols];
+                i--;
+            }
+            i = 0;
+            while (i < cols) {
+                board[i] = 0;
+                i++;
+            }
+            cleared++;
+        }
+        else {
+            row--;
+        }
+    }
+    return cleared;
+}
+
 int main() {
     img.W = 300;
     img.H = 600;
@@ -178,6 +210,7 @@ int main() {
             }
             else {
                 placed(whatsFalling, whichRow, whichCol);
+                clearRows();
                 randomPeaces();
             }
             falling = get_time();
