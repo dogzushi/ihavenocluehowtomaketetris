@@ -62,22 +62,21 @@ void boardRef(Picture& img){
     }
 }
 
-int pieces[7][4] = {
-    { 0, 15,  0,  0 },
-    { 6,  6,  0,  0 },
-    { 4, 14,  0,  0 },
-    { 6, 12,  0,  0 },
-    { 12,  6,  0,  0 },
-    { 8, 14,  0,  0 },
-    { 2, 14,  0,  0 }
+int pieces[7][4][4] = {
+    { { 0, 15,  0,  0 },{ 2,  2,  2,  2 },{ 0,  0, 15,  0 },{ 4,  4,  4,  4 } },
+    { { 6,  6,  0,  0 },{ 6,  6,  0,  0 },{ 6,  6,  0,  0 },{ 6,  6,  0,  0 } },
+    { { 4, 14,  0,  0 },{ 4,  6,  4,  0 },{ 0, 14,  4,  0 },{ 4, 12,  4,  0 } },
+    { { 6, 12,  0,  0 },{ 4,  6,  2,  0 },{ 0,  6, 12,  0 },{ 8, 12,  4,  0 } },
+    { { 12,  6,  0,  0 },{ 2,  6,  4,  0 },{ 0, 12,  6,  0 },{ 4, 12,  8,  0 } },
+    { { 8, 14,  0,  0 },{ 6,  4,  4,  0 },{ 0, 14,  2,  0 },{ 4,  4, 12,  0 } },
+    { { 2, 14,  0,  0 },{ 4,  4,  6,  0 },{ 0, 14,  8,  0 },{ 12,  4,  4,  0 } }
 };
 
 
-
-void eachPeace(Picture& img, int type, int row, int col) {
+void eachPeace(Picture& img, int type, int turn, int row, int col) {
     int r = 0;
     while (r < 4) {
-        int piece = pieces[type][r];
+        int piece = pieces[type][turn][r];
         int  c = 3;
         while (c >= 0) {
             if (piece % 2 == 1) {
@@ -92,10 +91,11 @@ void eachPeace(Picture& img, int type, int row, int col) {
 int whatsFalling = 0;
 int whichRow = 2;
 int whichCol = 2;
-bool canGo(int type, int row, int col) {
+int turning = 0;
+bool canGo(int type, int turn, int row,  int col) {
     int r = 0;
     while (r < 4) {
-        int piece = pieces[type][r];
+        int piece = pieces[type][turn][r];
         int c = 3;
         while (c >= 0) {
             if (piece % 2 == 1) {
@@ -117,10 +117,10 @@ bool canGo(int type, int row, int col) {
     return true;
 }
 
-void placed(int type, int row, int col) {
+void placed(int type, int turn, int row, int col) {
     int r = 0;
     while (r < 4) {
-        int piece = pieces[type][r];
+        int piece = pieces[type][turn][r];
         int c = 3;
         while (c >= 0) {
             if (piece % 2 == 1) {
@@ -140,6 +140,7 @@ void placed(int type, int row, int col) {
 void randomPeaces() {
     srand((get_time() * 1000) + rand());
     whatsFalling = rand() % 7;
+    turning = 0;
     whichRow = 0;
     whichCol = 5;
 }
@@ -176,6 +177,8 @@ int clearRows() {
     return cleared;
 }
 
+
+
 int main() {
     img.W = 300;
     img.H = 600;
@@ -198,18 +201,24 @@ int main() {
         if (is_key_pressed('Q')) {
             close_display();
         };
-        if (is_key_pressed(263) && canGo(whatsFalling, whichRow, whichCol - 1)) {
+        if (is_key_pressed(263) && canGo(whatsFalling, turning, whichRow, whichCol - 1)) {
             whichCol--;
         }
-        if (is_key_pressed(262) && canGo(whatsFalling, whichRow, whichCol + 1)) {
+        if (is_key_pressed(262) && canGo(whatsFalling, turning, whichRow, whichCol + 1)) {
             whichCol++;
         }
+        if (is_key_pressed(265)) {
+            int nextTurn = (turning + 1) % 4;
+            if (canGo(whatsFalling, nextTurn, whichRow, whichCol)) {
+                turning= nextTurn;
+            }
+        }
         if (get_time() - falling >= 0.5) {
-            if (canGo(whatsFalling, whichRow + 1, whichCol)) {
+            if (canGo(whatsFalling, turning, whichRow + 1, whichCol)) {
                 whichRow++;
             }
             else {
-                placed(whatsFalling, whichRow, whichCol);
+                placed(whatsFalling, turning, whichRow, whichCol);
                 clearRows();
                 randomPeaces();
             }
@@ -217,7 +226,7 @@ int main() {
         }
         boardRef(img);
 
-        eachPeace(img, whatsFalling, whichRow, whichCol); 
+        eachPeace(img,whatsFalling, turning, whichRow, whichCol);
     }
 
     return 0;
