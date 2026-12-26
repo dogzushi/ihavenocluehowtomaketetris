@@ -92,6 +92,8 @@ int whatsFalling = 0;
 int whichRow = 2;
 int whichCol = 2;
 int turning = 0;
+bool gameOver = false;
+int score = 0;
 bool canGo(int type, int turn, int row,  int col) {
     int r = 0;
     while (r < 4) {
@@ -177,6 +179,23 @@ int clearRows() {
     return cleared;
 }
 
+void addScore(int cleared) {
+    if (cleared == 1) {
+        score = score + 40;
+    }
+    else if (cleared == 2) {
+        score = score + 100;
+    }
+    else if (cleared == 3) {
+        score = score + 300;
+    }
+    else if (cleared == 4) {
+        score = score + 1200;
+    }
+    if (cleared > 0) {
+        cout << "Score: " << score << endl;
+    }
+}
 
 
 int main() {
@@ -196,8 +215,11 @@ int main() {
 
     float falling = 0;
     cout << "Q: quit\n";
-    
+   
     while (display(img, 60)) {
+        if (gameOver == true) {
+            continue;
+        }
         if (is_key_pressed('Q')) {
             close_display();
         };
@@ -213,14 +235,19 @@ int main() {
                 turning= nextTurn;
             }
         }
-        if (get_time() - falling >= 0.5) {
+        if (get_time() - falling >= 0.2) {
             if (canGo(whatsFalling, turning, whichRow + 1, whichCol)) {
                 whichRow++;
             }
             else {
                 placed(whatsFalling, turning, whichRow, whichCol);
-                clearRows();
+               int cleared = clearRows();
+               addScore(cleared);
                 randomPeaces();
+                if (canGo(whatsFalling,turning, whichRow, whichCol) == false) {
+                    gameOver = true;
+                    cout << "GAME OVER. Final score: " << score << endl;
+                }   
             }
             falling = get_time();
         }
