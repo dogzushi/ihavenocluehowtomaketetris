@@ -1,9 +1,9 @@
+//bscs26040 - ali raza;
 #include "picture.h"
 #include "helper.h"
 #include <iostream>
 #include <cstdlib>
 using namespace std;
-//bscs26040 - ali raza;
 
 Picture img; 
 

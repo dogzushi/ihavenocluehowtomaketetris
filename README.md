@@ -1,8 +1,8 @@
 # CS26B Tetris Project
 
-**Name:**
+**Name:** Ali Raza
 
-**Roll Number:**
+**Roll Number:** BSCS26040
 
 **Deadline:** 16 December 2026
 
@@ -126,16 +126,36 @@ will lose these marks.
 
 **How to use my program (controls):**
 
-- 
+- **Left arrow / Right arrow**: move the falling piece one column left or right
+- **Up arrow**: rotate the falling piece 90° clockwise (only if the turned piece fits)
+- **Q**: quit
+- Pieces fall by themselves, one row every 0.2 seconds
+- The score and the "GAME OVER" message are printed in the terminal window
 
 **Features that work:**
 
-- 
+- 10 × 20 board drawn as 30 × 30 pixel squares with thin grid lines between them
+- The board is stored as one long array of 200 numbers (`board[row * cols + col]`); 0 = empty, 1–7 = which piece landed there
+- All 7 classic pieces (I, O, T, S, Z, J, L), each with its own colour
+- Piece shapes are stored as bits (one number per row of a 4 × 4 box) and read back with `% 2` and `/ 2`
+- Each piece has all 4 rotations stored, so pieces turn in place like the classic game
+- Collision checking (`canGo`): pieces cannot go through the walls, the floor or landed blocks
+- Pieces fall on a timer using `get_time()`, so the speed is the same on any computer
+- When a piece lands it is written into the board (`placed`) and a new random piece appears
+- Full rows are cleared and everything above drops down (several rows at once work too)
+- Scoring like the original Nintendo Tetris: 1 row = 40, 2 rows = 100, 3 rows = 300, 4 rows = 1200
+- Game over when a new piece has no room at the top; the final score is printed
 
 **Extra features (bonus):**
 
-- 
+- Custom earthy colour palette and a dark brown grid-line colour
+- Rotation uses all 4 stored turns per piece, so pieces spin around their middle instead of jumping sideways
 
 **Known problems / things that do not work:**
 
-- 
+- After game over, Q does not close the game; close it with the window's X button
+- The very first piece is always the same (the I piece); every piece after it is random
+- Rotating right next to a wall does nothing if the turned piece would not fit ; move away from the wall first
+- The score is only shown in the terminal, not inside the game window
+- There is no restart; run the program again to play again
+ 
